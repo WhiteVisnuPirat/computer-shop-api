@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/computershop}
+    username: ${SPRING_DATASOURCE_USERNAME:computershop_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:secure_password_2024}
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+
+logging:
+  level:
+    com.computershop: INFO
+    org.springframework.security: INFO
+    org.springframework.web: WARN
+
+server:
+  error:
+    include-stacktrace: never
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: ${JWT_EXPIRATION}

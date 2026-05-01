@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: computer-shop-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-computershop}
+      POSTGRES_USER: ${POSTGRES_USER:-computershop_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secure_password_2024}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - computer-shop-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-computershop_user} -d ${POSTGRES_DB:-computershop}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: computer-shop-app
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILE:-docker}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-computershop}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-computershop_user}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-secure_password_2024}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - computer-shop-network
+    restart: unless-stopped
+
+networks:
+  computer-shop-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

@@ -1,0 +1,34 @@
+# Compiled files
+target/
+*.class
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Log files
+*.log
+logs/
+
+# Environment files
+.env
+.env.local
+
+# Database files
+*.db
+*.h2.db
+
+# Docker volumes
+volumes/
+data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Application specific
+heapdump.hprof
