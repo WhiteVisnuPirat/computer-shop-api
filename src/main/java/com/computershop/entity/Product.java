@@ -21,6 +21,7 @@ import java.math.BigDecimal;
                 @Index(name = "idx_manufacturer", columnList = "manufacturer")
         })
 @Inheritance(strategy = InheritanceType.JOINED)
+@DiscriminatorColumn(name = "product_type", discriminatorType = DiscriminatorType.STRING)
 public abstract class Product extends BaseEntity {
 
     @Column(name = "serial_number", nullable = false, length = 50)
@@ -36,6 +37,6 @@ public abstract class Product extends BaseEntity {
     private Integer quantity;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "product_type", nullable = false)
+    @Column(name = "product_type", nullable = false, insertable = false, updatable = false)
     private ProductType productType;
 }

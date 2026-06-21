@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Computer Shop - Форма товара</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 th:if="${!isEdit}"><i class="bi bi-plus-circle"></i> Создать товар</h3>
+                    <h3 th:if="${isEdit}"><i class="bi bi-pencil"></i> Редактировать товар #<span th:text="${product.id}"></span></h3>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/web/products}" method="post">
+                        <!-- Серийный номер -->
+                        <div class="mb-3">
+                            <label class="form-label">Серийный номер</label>
+                            <input type="text" name="serialNumber" class="form-control"
+                                   th:value="${product.serialNumber}" required>
+                        </div>
+
+                        <!-- Производитель -->
+                        <div class="mb-3">
+                            <label class="form-label">Производитель</label>
+                            <input type="text" name="manufacturer" class="form-control"
+                                   th:value="${product.manufacturer}" required>
+                        </div>
+
+                        <!-- Тип товара -->
+                        <div class="mb-3">
+                            <label class="form-label">Тип товара</label>
+                            <select name="productType" class="form-select" id="productTypeSelect" required>
+                                <option value="">Выберите тип</option>
+                                <option th:each="type : ${productTypes}"
+                                        th:value="${type}"
+                                        th:text="${type.description}"
+                                        th:selected="${product != null && product.productType == type}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Специфические поля (скрыты по умолчанию) -->
+                        <div id="desktopFields" class="border rounded p-3 mb-3" style="display: none;">
+                            <h5>Характеристики десктопа</h5>
+                            <div class="mb-2">
+                                <label class="form-label">Форм-фактор</label>
+                                <select name="formFactor" class="form-select">
+                                    <option th:each="ff : ${formFactors}"
+                                            th:value="${ff}"
+                                            th:text="${ff.displayName}">
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="laptopFields" class="border rounded p-3 mb-3" style="display: none;">
+                            <h5>Характеристики ноутбука</h5>
+                            <div class="mb-2">
+                                <label class="form-label">Размер</label>
+                                <select name="size" class="form-select">
+                                    <option th:each="size : ${laptopSizes}"
+                                            th:value="${size}"
+                                            th:text="${size.displayName}">
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="monitorFields" class="border rounded p-3 mb-3" style="display: none;">
+                            <h5>Характеристики монитора</h5>
+                            <div class="mb-2">
+                                <label class="form-label">Диагональ (дюймы)</label>
+                                <input type="number" name="diagonal" class="form-control"
+                                       min="13" max="49" placeholder="27">
+                            </div>
+                        </div>
+
+                        <div id="hardDriveFields" class="border rounded p-3 mb-3" style="display: none;">
+                            <h5>Характеристики HDD</h5>
+                            <div class="mb-2">
+                                <label class="form-label">Объём (ГБ)</label>
+                                <input type="number" name="capacity" class="form-control"
+                                       min="120" max="20000" placeholder="1000">
+                            </div>
+                        </div>
+
+                        <!-- Цена и количество -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Цена ($)</label>
+                                <input type="number" name="price" class="form-control"
+                                       th:value="${product.price}" step="0.01" min="0.01" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Количество</label>
+                                <input type="number" name="quantity" class="form-control"
+                                       th:value="${product.quantity}" min="0" required>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="/web/products" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Назад
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i>
+                                <span th:if="${!isEdit}">Создать</span>
+                                <span th:if="${isEdit}">Сохранить</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Показываем/скрываем специфические поля в зависимости от выбранного типа
+    document.getElementById('productTypeSelect').addEventListener('change', function() {
+        const type = this.value;
+        document.querySelectorAll('[id$="Fields"]').forEach(el => el.style.display = 'none');
+
+        if (type === 'DESKTOP') {
+            document.getElementById('desktopFields').style.display = 'block';
+        } else if (type === 'LAPTOP') {
+            document.getElementById('laptopFields').style.display = 'block';
+        } else if (type === 'MONITOR') {
+            document.getElementById('monitorFields').style.display = 'block';
+        } else if (type === 'HARD_DRIVE') {
+            document.getElementById('hardDriveFields').style.display = 'block';
+        }
+    });
+</script>
+</body>
+</html>

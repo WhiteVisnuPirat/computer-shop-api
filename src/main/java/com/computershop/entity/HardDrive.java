@@ -13,6 +13,7 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "hard_drives")
 @PrimaryKeyJoinColumn(name = "product_id")
+@DiscriminatorValue("HARD_DRIVE")
 public class HardDrive extends Product {
 
     @Column(nullable = false)

@@ -8,8 +8,16 @@ spring:
     show-sql: true
     hibernate:
       ddl-auto: validate
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    cache: false
+    check-template-location: true
 
 logging:
   level:
     com.computershop: DEBUG
     org.springframework.web: DEBUG
+    org.thymeleaf: DEBUG

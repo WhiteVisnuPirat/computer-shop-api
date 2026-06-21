@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "laptops")
 @PrimaryKeyJoinColumn(name = "product_id")
+@DiscriminatorValue("LAPTOP")
 public class Laptop extends Product {
 
     @Enumerated(EnumType.STRING)
